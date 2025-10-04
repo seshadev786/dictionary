@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dictionary Api</title>
+</head>
+<body>
+
+    <h1>Dictionary Api</h1>
+    <input type="text" id="inputWord" placeholder="Enter word">
+    <button onclick="defineThis()">Submit</button>
+    <ul id="meaning">
+        
+    </ul>
+
+   <script>
+    function defineThis(){ 
+        let liparent=document.querySelector("#meaning");
+            
+          let inputWord=document.querySelector("#inputWord");
+          let targetWord=inputWord.value;
+
+          if (targetWord===""){alert("Please enter a word");}else{let existingLi=liparent.querySelector("li");
+          if(existingLi){existingLi.remove();}
+
+       /* fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${targetWord}`).then(response=>response.text()).then((data)=>{ 
+            
+             const myData=JSON.parse(data);
+            
+            let li=document.createElement("li");
+            li.innerHTML=myData[0].meanings[0].definitions[0].definition
+            liparent.appendChild(li);
+        //console.log(myData[0].meanings[0].definitions[0].definition);
+        }).catch(error=>{console.error('Something went wrong:',error);})}
+
+          }*/
+
+           fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${targetWord}`).then(response=>response.json()).then((myData)=>{ 
+            let li=document.createElement("li");
+            li.innerHTML=myData[0].meanings[0].definitions[0].definition
+            liparent.appendChild(li);
+        //console.log(myData[0].meanings[0].definitions[0].definition);
+        }).catch(error=>{console.error('Something went wrong:',error);})}
+
+    }
+    
+        
+   </script> 
+</body>
+</html>
